@@ -22,14 +22,14 @@
     "check:packages": "node scripts/check-packages.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.0",
+    "@biomejs/biome": "^2.6.8",
     "@spl2dql/conformance": "workspace:*",
     "@spl2dql/core": "workspace:*",
     "@types/node": "^26.0.0",
-    "@vitest/coverage-v8": "^5.0.0",
-    "fast-check": "^4.10.0",
+    "@vitest/coverage-v8": "^5.1.1",
+    "fast-check": "^4.11.0",
     "typescript": "^7.0.0",
-    "vitest": "^5.0.0",
+    "vitest": "^5.1.1",
     "yaml": "^2.9.0"
   }
 }
