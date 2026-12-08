@@ -34,7 +34,7 @@ jobs:
             [ "$v" = "$TAG" ] || { echo "$f is $v but the tag is $TAG"; exit 1; }
           done
           grep -q "^## \[${TAG#v}\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for ${TAG#v}"; exit 1; }
-      - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           cache: false # a release is built from scratch, never from a cache
       - run: pnpm install --frozen-lockfile
