@@ -56,7 +56,7 @@ export interface CliIO {
 
 export const EXIT = { ok: 0, confidence: 1, usage: 2 } as const;
 /** Printed by --version. A test keeps it equal to the version in package.json. */
-const VERSION = '0.1.2';
+const VERSION = '0.1.3';
 const MAX_STDIN = 10 * 1024 * 1024;
 /** DQL one run may write, dashboards included (ADR-029). */
 export const MAX_RUN_OUTPUT = 200 * 1024 * 1024;

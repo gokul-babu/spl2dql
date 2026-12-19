@@ -43,7 +43,7 @@ test.describe('first impression', () => {
     }
     await expect(about).toContainText('Licensed under Apache-2.0');
     await expect(about).toContainText(
-      'No account, no analytics, no cookies. Your searches, files and mapping stay in this browser; settings are kept in its local storage. The company that hosts this page sees the usual request logs when the page loads, and your browser may tell it when a connection to the page fails. Nothing you type or drop here is ever sent.',
+      'No account, no cookies, no tracking in this page. Your searches, files and mapping stay in this browser; settings are kept in its local storage. The company that hosts this page sees the usual request logs when the page loads, and your browser may tell it when a connection to the page fails. The hosted page counts each page load, without your IP address or anything that identifies you. Nothing you type or drop here is ever sent.',
     );
     await expect(about).toContainText(
       'spl2dql is an independent open-source project. It is not affiliated with, endorsed by or supported by Splunk Inc., Cisco or Dynatrace. Splunk, SPL, Dynatrace and DQL are trademarks of their respective owners and are used only to describe what this tool works with. Provided without warranty; check every translated query before relying on it.',

@@ -122,6 +122,11 @@ jobs:
     timeout-minutes: 10
     environment: site
     steps:
+      # The Pages Function that counts page loads (apps/web/host, ADR-032) is deployed from the
+      # tagged source, together with the site built and verified above.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release
@@ -137,4 +142,6 @@ jobs:
             echo "::warning::No Cloudflare token is configured for the 'site' environment, so the page was not deployed. See docs/RELEASING.md."
             exit 0
           fi
-          npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy out/site --project-name spl2dql --branch main --commit-dirty=true
+          rm -rf apps/web/dist && cp -R out/site apps/web/dist
+          cd apps/web/host
+          npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy ../dist --project-name spl2dql --branch main --commit-dirty=true

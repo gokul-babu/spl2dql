@@ -16,3 +16,4 @@ test-results/
 packages/cli/web/
 .playwright-mcp/
 apps/web/test-results/
+.wrangler/

@@ -48,7 +48,10 @@ features at all, and none are planned.
 ## The hosted page
 
 https://spl2dql.pages.dev is the same static web app that `spl2dql serve` opens, served by
-Cloudflare Pages. It has no server side, no analytics and no third-party script, font or image.
+Cloudflare Pages. Its only server-side code is a small function in front of the page's address
+that counts page loads (no IP address, no cookie; see [PRIVACY.md](PRIVACY.md)) and makes no
+request of its own; a check in `pnpm check` fails if network code appears in it. The page has no
+analytics script and no third-party script, font or image.
 It is sent with a Content-Security-Policy that allows the page to load only its own files and
 forbids other sites from framing it; the same policy is in the page itself, so a copy served from
 anywhere else is restricted too. An end-to-end test loads the built page and fails if the browser

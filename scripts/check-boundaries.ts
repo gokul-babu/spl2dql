@@ -51,6 +51,15 @@ const rules: { dir: string; allow: (spec: string, file: string) => string | unde
     },
   },
   {
+    // The Pages Function (ADR-032) uses only its own files and the shared page headers.
+    dir: 'apps/web/host',
+    allow: (spec, file) => {
+      const target = resolve(dirname(file), spec);
+      if (spec.startsWith('.') && (target.startsWith(join(root, 'apps/web/host/')) || target === join(root, 'apps/web/build/headers.ts'))) return undefined;
+      return 'the page-load counter may import only its own files and build/headers.ts';
+    },
+  },
+  {
     dir: 'packages/conformance/src',
     allow: (spec) => (spec.startsWith('node:') || spec.startsWith('.') ? undefined : 'the corpus loader imports nothing but Node built-ins'),
   },

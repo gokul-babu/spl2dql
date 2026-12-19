@@ -10,6 +10,16 @@ library), are released together under one version number.
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-19
+
+### Changed
+
+- The hosted page at https://spl2dql.pages.dev now counts how often it is opened. The count is
+  kept on the server, not in the page: one line per page load, with no IP address, no cookie and
+  nothing you type. [PRIVACY.md](PRIVACY.md) lists exactly what is recorded, and the About dialog
+  says so. The command-line tool, the page that `spl2dql serve` opens and the library are
+  unchanged and count nothing.
+
 ## [0.1.2] - 2026-11-17
 
 ### Changed

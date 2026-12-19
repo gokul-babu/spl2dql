@@ -59,4 +59,4 @@ export type {
 } from './types.ts';
 
 /** The release version. A test keeps it equal to the version in package.json. */
-export const VERSION = '0.1.2';
+export const VERSION = '0.1.3';

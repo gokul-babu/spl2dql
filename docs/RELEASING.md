@@ -56,13 +56,19 @@ published by hand from a clean checkout of the tagged commit.
 
 **Cloudflare** — the Pages project `spl2dql` is a Direct Upload project. Leave Web Analytics and
 every feature that adds a script to the page switched off: the page promises that nothing leaves
-the browser (ADR-028).
+the browser (ADR-028). Page loads are counted on the server instead, by the Pages Function in
+`apps/web/host` (ADR-032), into the Analytics Engine dataset `spl2dql_visits`. Its settings,
+including that binding, are in `apps/web/host/wrangler.toml`, so the page is always deployed from
+that folder: a deployment from anywhere else goes out without the function and counts nothing.
+Reading the counts takes an API token with "Account Analytics: Read"; it is not stored in this
+repository.
 
 ## Deploying the page by hand
 
 ```
 pnpm build
-npx wrangler@4 pages deploy apps/web/dist --project-name spl2dql --branch main
+cd apps/web/host
+npx wrangler@4 pages deploy ../dist --project-name spl2dql --branch main
 ```
 
 A deployment with any other `--branch` is a preview at its own address and does not change the

@@ -411,6 +411,7 @@ warranty; check every translated query before relying on it.
 
 ## Privacy, conduct, contributing
 
-- [PRIVACY.md](PRIVACY.md): no accounts, no analytics, no cookies; your searches stay on your machine.
+- [PRIVACY.md](PRIVACY.md): no accounts, no cookies, nothing in the page that tracks you; the hosted page
+  counts page loads on the server, without IP addresses; your searches stay on your machine.
 - [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
 - [CHANGELOG.md](CHANGELOG.md) and [how releases are made](docs/RELEASING.md).

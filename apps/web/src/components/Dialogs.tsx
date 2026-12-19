@@ -134,9 +134,9 @@ export function AboutDialog() {
       </ul>
       <h3 className="mt-5 text-sm font-semibold">Privacy</h3>
       <p className="mt-1 text-sm">
-        No account, no analytics, no cookies. Your searches, files and mapping stay in this browser; settings are kept in its local storage. The company that
-        hosts this page sees the usual request logs when the page loads, and your browser may tell it when a connection to the page fails. Nothing you type or
-        drop here is ever sent.
+        No account, no cookies, no tracking in this page. Your searches, files and mapping stay in this browser; settings are kept in its local storage. The
+        company that hosts this page sees the usual request logs when the page loads, and your browser may tell it when a connection to the page fails. The
+        hosted page counts each page load, without your IP address or anything that identifies you. Nothing you type or drop here is ever sent.
       </p>
       <h3 className="mt-5 text-sm font-semibold">Disclaimer</h3>
       <p className="mt-1 text-sm text-muted">

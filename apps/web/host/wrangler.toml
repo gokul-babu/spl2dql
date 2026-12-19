@@ -1,0 +1,10 @@
+# Cloudflare Pages project settings, used by the release workflow's "deploy the web app" job
+# (docs/RELEASING.md). Deployed from this folder so that functions/ goes with the site.
+name = "spl2dql"
+pages_build_output_dir = "../dist"
+compatibility_date = "2026-11-15"
+
+# One data point per page load (host/visit.ts, ADR-032). Kept three months by Cloudflare.
+[[analytics_engine_datasets]]
+binding = "VISITS"
+dataset = "spl2dql_visits"

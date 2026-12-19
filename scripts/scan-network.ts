@@ -4,6 +4,7 @@
  * - packages/core/src and apps/web/src: no network API anywhere.
  * - packages/cli/src: no outbound connections (`spl2dql serve` only listens on loopback).
  * - Built bundles: no network API in the app or the worker; no remote host named.
+ * - apps/web/host (the Pages Function that counts page loads, ADR-032): no network API.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -31,6 +32,12 @@ for (const f of files(join(root, 'packages/core/src'), /\.ts$/)) {
 for (const f of files(join(root, 'apps/web/src'), /\.(ts|tsx)$/)) {
   const m = NETWORK.exec(readFileSync(f, 'utf8'));
   if (m) problems.push(`${relative(root, f)}: "${m[1]}" — the web app must not contain network code`);
+}
+// The Pages Function in front of "/" (ADR-032) counts the page load into the host's own dataset
+// and passes the page on. It may not open any connection of its own.
+for (const f of files(join(root, 'apps/web/host'), /\.(ts|js)$/)) {
+  const m = NETWORK.exec(readFileSync(f, 'utf8'));
+  if (m) problems.push(`${relative(root, f)}: "${m[1]}" — the page-load counter must not make requests`);
 }
 const OUTBOUND = /\b(fetch\s*\(|WebSocket|from\s+'node:(?:https|http2|tls|dgram|dns)'|\b(?:http|https)\.(?:request|get)\s*\(|\bconnect\s*\(|\brequest\s*\()/;
 for (const f of files(join(root, 'packages/cli/src'), /\.ts$/)) {
@@ -97,5 +104,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(
-  'Network scan passed: no network code in core, the web app or its bundles; the service worker fetches its own site only; no outbound connections in the CLI.',
+  'Network scan passed: no network code in core, the web app, its bundles or the page-load counter; the service worker fetches its own site only; no outbound connections in the CLI.',
 );
